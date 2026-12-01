@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}MediHistory | Patient records{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-md-5 mb-4">
+  <div class="row align-items-center">
+    <div class="col-lg-7">
+      <span class="badge text-bg-light mb-3">CLINIC MANAGEMENT WORKSPACE</span>
+      <h1 class="display-5 fw-bold">A clearer view of every patient journey.</h1>
+      <p class="lead">A connected clinic workspace for patient registration, medical history, consultation documentation, voice dictation and document text extraction.</p>
+      <a href="{% url 'register' %}" class="btn btn-light btn-lg me-2">Create patient account</a>
+      <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">Sign in</a>
+    </div>
+    <div class="col-lg-5 mt-4 mt-lg-0"><div class="hero-panel"><div class="display-3">✚</div><h4>Patient-first records</h4><p class="mb-0">Voice notes · OCR · Consultation history</p></div></div>
+  </div>
+</section>
+<div class="row g-3">
+  <div class="col-md-4"><div class="card feature-card h-100"><div class="card-body"><h5>Patient management</h5><p class="text-muted mb-0">Maintain patient profiles and chronological consultation records.</p></div></div></div>
+  <div class="col-md-4"><div class="card feature-card h-100"><div class="card-body"><h5>Speech-to-text</h5><p class="text-muted mb-0">Use browser speech recognition to draft patient or doctor notes.</p></div></div></div>
+  <div class="col-md-4"><div class="card feature-card h-100"><div class="card-body"><h5>Document OCR</h5><p class="text-muted mb-0">Extract text from supported reports and scanned documents.</p></div></div></div>
+</div>
+
+{% endblock %}

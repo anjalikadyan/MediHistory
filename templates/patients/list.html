@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Patients | MediHistory{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">Patients</h1>{% if user.role != "PATIENT" %}<a class="btn btn-primary" href="{% url 'patient_create' %}">Register patient</a>{% endif %}</div>
+<form class="row g-2 mb-3"><div class="col-md-6"><input class="form-control" name="q" value="{{ query }}" placeholder="Search name, patient ID or phone"></div><div class="col-auto"><button class="btn btn-outline-primary">Search</button></div></form>
+<div class="table-responsive"><table class="table table-hover bg-white"><thead><tr><th>Patient ID</th><th>Name</th><th>Phone</th><th>Email</th><th></th></tr></thead><tbody>{% for p in patients %}<tr><td>{{ p.patient_id }}</td><td>{{ p.full_name }}</td><td>{{ p.phone|default:"—" }}</td><td>{{ p.email|default:"—" }}</td><td><a href="{% url 'patient_detail' p.pk %}">View</a></td></tr>{% empty %}<tr><td colspan="5" class="text-center text-muted">No patients found.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}My profile | MediHistory{% endblock %}
+{% block page_heading %}Account settings{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><div class="eyebrow text-brand">ACCOUNT</div><h1>My profile</h1><p class="text-muted mb-0">Your account information and display preferences.</p></div></div>
+<div class="row g-4">
+<div class="col-lg-7"><div class="surface-card p-4"><div class="d-flex align-items-center gap-3 mb-4"><div class="profile-avatar">{{ user.first_name|first|default:user.username|first|upper }}</div><div><h2 class="h5 mb-1">{{ user.get_full_name|default:user.username }}</h2><span class="status-chip">{{ user.get_role_display }}</span></div></div>
+<div class="profile-grid"><div><small>Username</small><strong>{{ user.username }}</strong></div><div><small>Email</small><strong>{{ user.email|default:"Not provided" }}</strong></div><div><small>Phone</small><strong>{{ user.phone|default:"Not provided" }}</strong></div><div><small>Account role</small><strong>{{ user.get_role_display }}</strong></div></div></div></div>
+<div class="col-lg-5"><div class="surface-card p-4"><span class="metric-icon violet mb-3"><i class="bi bi-palette"></i></span><h2 class="h5">Appearance</h2><p class="text-muted small">Choose a theme for this account. Your preference is saved and restored after sign-in.</p>
+<div class="theme-choice-row"><div><strong><i class="bi bi-sun me-2"></i>Light mode</strong><small>Bright workspace</small></div>{% if user.theme_preference == "light" %}<span class="status-chip">Active</span>{% else %}<form method="post" action="{% url 'update_theme' %}">{% csrf_token %}<input type="hidden" name="theme" value="light"><input type="hidden" name="next" value="{% url 'profile' %}"><button class="btn btn-sm btn-outline-primary">Use light</button></form>{% endif %}</div>
+<div class="theme-choice-row"><div><strong><i class="bi bi-moon-stars me-2"></i>Dark mode</strong><small>Low-light workspace</small></div>{% if user.theme_preference == "dark" %}<span class="status-chip">Active</span>{% else %}<form method="post" action="{% url 'update_theme' %}">{% csrf_token %}<input type="hidden" name="theme" value="dark"><input type="hidden" name="next" value="{% url 'profile' %}"><button class="btn btn-sm btn-outline-primary">Use dark</button></form>{% endif %}</div>
+</div></div></div>
+{% endblock %}

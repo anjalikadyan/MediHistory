@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}OCR result | MediHistory{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-9"><div class="card"><div class="card-body p-4">
+<h1 class="h4">{{ document.title }}</h1><p class="text-muted">{{ document.get_document_type_display }} · {{ document.patient.full_name }}</p>
+<form method="post" class="mb-3">{% csrf_token %}<button class="btn btn-primary">Run OCR / Extract text</button></form>
+{% if record.status == "FAILED" %}<div class="alert alert-warning">{{ record.error_message }}</div>{% endif %}
+{% if record.status != "PENDING" %}<div class="alert alert-info">Status: {{ record.get_status_display }}. Please check the extracted content carefully.</div>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="save_review" value="1"><label class="form-label">Review and correct extracted text</label><textarea class="form-control mb-3" rows="15" name="reviewed_text">{{ record.reviewed_text|default:record.extracted_text }}</textarea><button class="btn btn-success">Save reviewed text</button><a class="btn btn-outline-secondary" href="{% url 'patient_detail' document.patient.pk %}">Back to patient</a></form>
+</div></div></div></div>
+{% endblock %}
